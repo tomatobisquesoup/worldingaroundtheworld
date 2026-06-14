@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Worlding Around The World</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#061a33;
+color:white;
+}
+
+/* MENU */
+.menu{
+position:fixed;
+left:0;
+top:0;
+width:180px;
+height:100%;
+background:rgba(0,0,0,0.6);
+padding-top:40px;
+}
+
+.menu button{
+width:100%;
+padding:15px;
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.menu button:hover{
+background:#1e90ff;
+}
+
+/* SECTIONS */
+.section{
+display:none;
+margin-left:180px;
+padding:20px;
+}
+
+.active{display:block;}
+
+/* HOME */
+.title{
+font-size:55px;
+text-align:center;
+margin-top:20px;
+}
+
+.slogan{
+text-align:center;
+font-style:italic;
+opacity:0.8;
+}
+
+.globe{
+width:380px;
+height:380px;
+margin:40px auto;
+border-radius:50%;
+background:url('https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg');
+background-size:cover;
+animation:spin 12s linear infinite;
+box-shadow:0 0 30px #00aaff;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* TRIPS */
+.tabs button{
+padding:10px;
+margin:5px;
+background:#1e2a4a;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.continent{
+display:none;
+margin-top:20px;
+background:rgba(255,255,255,0.05);
+padding:15px;
+border-radius:10px;
+}
+
+.continent.active{
+display:block;
+}
+
+/* BUSINESS */
+.business-bg{
+background:#1e5aa8;
+padding:40px;
+min-height:100vh;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.cloud{
+background:white;
+color:black;
+padding:25px;
+border-radius:40px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.cloud h2{
+color:#1e5aa8;
+margin-top:0;
+}
+
+/* QUIZ */
+.question{
+margin-bottom:15px;
+padding:10px;
+background:rgba(255,255,255,0.05);
+border-radius:10px;
+}
+
+.answer{
+display:block;
+width:100%;
+padding:10px;
+margin:5px 0;
+background:#1e2a4a;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+font-size:22px;
+color:#00ffcc;
+}
+
+/* STARS */
+.star{
+font-size:40px;
+color:gray;
+cursor:pointer;
+}
+.star.selected{color:gold;}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu">
+<button onclick="show('home')">HOME</button>
+<button onclick="show('trips')">TRIPS</button>
+<button onclick="show('business')">OUR BUSINESS</button>
+<button onclick="show('contact')">CONTACT</button>
+<button onclick="show('quiz')">QUIZ</button>
+<button onclick="show('opinions')">OPINIONS</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="section active">
+
+<div class="title">WORLDING AROUND THE WORLD</div>
+<div class="slogan">Travel. Discover. Experience.</div>
+
+<div class="globe"></div>
+
+</div>
+
+<!-- TRIPS -->
+<div id="trips" class="section">
+
+<div class="tabs">
+<button onclick="showContinent('europe')">Europe</button>
+<button onclick="showContinent('america')">America</button>
+<button onclick="showContinent('africa')">Africa</button>
+<button onclick="showContinent('asia')">Asia</button>
+<button onclick="showContinent('oceania')">Oceania</button>
+</div>
+
+<div id="europe" class="continent active">
+Spain, Portugal, Italy, Greece, Turkey, Albania, Croatia, Hungary, Austria, Poland, Germany, Netherlands, United Kingdom
+</div>
+
+<div id="america" class="continent">
+North America: New York, Washington DC, Las Vegas, Los Angeles, New Orleans, Chicago  
+Central America: Costa Rica (Tamarindo, La Fortuna), Jamaica (Montego Bay), Dominican Republic (Punta Cana, La Romana)  
+South America: Brazil (Rio de Janeiro, Sao Paulo), Argentina (Buenos Aires, Mendoza), Colombia (Bogota, Medellin)
+</div>
+
+<div id="africa" class="continent">
+Morocco, Mauritania, Egypt, Ethiopia, Kenya, Tanzania, Zanzibar, Madagascar, South Africa
+</div>
+
+<div id="asia" class="continent">
+Istanbul, Cappadocia, Bangkok, Chiang Mai, Phi Phi Islands, Krabi, Hanoi, Bali, Ubud, Nusa Penida, Uluwatu, Canggu, Singapore, Tokyo, Kyoto, Osaka
+</div>
+
+<div id="oceania" class="continent">
+Australia, New Zealand
+</div>
+
+</div>
+
+<!-- BUSINESS -->
+<div id="business" class="section">
+
+<div class="business-bg">
+
+<div class="cloud">
+<h2>VALUES</h2>
+We believe in exploring the world with respect, curiosity and sustainability. Every journey helps us learn from cultures and people around the world. We promote responsible tourism and meaningful travel experiences that leave a positive impact.
+</div>
+
+<div class="cloud">
+<h2>WHO WE ARE</h2>
+We are four friends passionate about travelling and discovering new places. Since we were young, we have dreamed about exploring different countries and cultures. This project is our way of turning passion into reality.
+</div>
+
+<div class="cloud">
+<h2>OBJECTIVE</h2>
+Our objective is to design unique travel experiences combining adventure, culture and unforgettable memories. We want to make travel easy, inspiring and accessible for everyone.
+</div>
+
+<div class="cloud">
+<h2>ROUTES</h2>
+We create detailed itineraries across Europe, America, Africa, Asia and Oceania. Each route includes famous landmarks, cultural experiences and hidden gems adapted to each traveller.
+</div>
+
+</div>
+
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+
+<h2>CONTACT</h2>
+
+<p>Email: worldingaroundtheworld@gmail.com</p>
+<p>Instagram/TikTok: @worldingaroundtheworld_tomato</p>
+<p>Phone: +34 633 870 887</p>
+<p>Customer Service: 07:00 - 21:00</p>
+
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+
+<h2>WORLD QUIZ</h2>
+
+<div id="quizBox"></div>
+<div id="result"></div>
+
+</div>
+
+<!-- OPINIONS -->
+<div id="opinions" class="section">
+<h2>OPINIONS</h2>
+
+<span class="star" onclick="rate(1)">★</span>
+<span class="star" onclick="rate(2)">★</span>
+<span class="star" onclick="rate(3)">★</span>
+<span class="star" onclick="rate(4)">★</span>
+<span class="star" onclick="rate(5)">★</span>
+
+</div>
+
+<script>
+
+/* NAV */
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* CONTINENTS */
+function showContinent(id){
+document.querySelectorAll('.continent').forEach(c=>c.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* STARS */
+let rating=0;
+function rate(n){
+rating=n;
+document.querySelectorAll('.star').forEach((s,i)=>{
+s.classList.toggle('selected',i<n);
+});
+}
+
+/* QUIZ 15 QUESTIONS */
+const questions=[
+{q:"Capital of France?",a:["Paris","Rome","Berlin","Madrid"],c:0},
+{q:"Capital of Japan?",a:["Tokyo","Seoul","Beijing","Bangkok"],c:0},
+{q:"Capital of Spain?",a:["Madrid","Barcelona","Seville","Valencia"],c:0},
+{q:"Largest ocean?",a:["Atlantic","Pacific","Indian","Arctic"],c:1},
+{q:"Brazil is in?",a:["Europe","Asia","South America","Africa"],c:2},
+{q:"Capital of Italy?",a:["Rome","Milan","Naples","Venice"],c:0},
+{q:"Capital of Germany?",a:["Berlin","Munich","Hamburg","Frankfurt"],c:0},
+{q:"Capital of UK?",a:["London","Manchester","Liverpool","Birmingham"],c:0},
+{q:"Capital of USA?",a:["Washington DC","New York","Los Angeles","Chicago"],c:0},
+{q:"Capital of China?",a:["Beijing","Shanghai","Hong Kong","Tokyo"],c:0},
+{q:"Capital of Australia?",a:["Canberra","Sydney","Melbourne","Perth"],c:0},
+{q:"Capital of Egypt?",a:["Cairo","Alexandria","Luxor","Giza"],c:0},
+{q:"Capital of Canada?",a:["Ottawa","Toronto","Vancouver","Montreal"],c:0},
+{q:"Capital of Mexico?",a:["Mexico City","Cancun","Guadalajara","Tijuana"],c:0},
+{q:"Capital of India?",a:["New Delhi","Mumbai","Bangalore","Kolkata"],c:0}
+];
+
+let current=0;
+let score=0;
+
+function loadQuiz(){
+
+if(current>=questions.length){
+document.getElementById("quizBox").innerHTML="";
+document.getElementById("result").innerHTML=
+"You got "+score+"/"+questions.length+" ⭐";
+return;
+}
+
+let q=questions[current];
+let html="<div class='question'><h3>"+q.q+"</h3>";
+
+q.a.forEach((ans,i)=>{
+html+=`<button class='answer' onclick='check(${i})'>${ans}</button>`;
+});
+
+html+="</div>";
+
+document.getElementById("quizBox").innerHTML=html;
+}
+
+function check(i){
+if(i===questions[current].c){
+score++;
+}
+current++;
+loadQuiz();
+}
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>
